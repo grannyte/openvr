@@ -81,6 +81,7 @@ const char *GetEnglishStringForHmdError( vr::EVRInitError eError )
 	case VRInitError_Driver_HmdDisplayNotFoundLaptop:		return "On laptop, HMD detected over USB, but Monitor not found (213)";
 	case VRInitError_Driver_PeerDriverNotInstalled:			return "The current HMD requires an additional driver that is not installed (214)";
 	case VRInitError_Driver_WirelessHmdNotConnected:		return "A wireless HMD driver is present, but the wireless HMD has not connected yet (215)";
+	case VRInitError_Driver_WirelessHmdNotConnectedAndNoSteam:		return "A wireless HMD driver is present, but the wireless HMD has not connected and Steam is not running (216)";
 
 	case VRInitError_IPC_ServerInitFailed:						return "VR Server Init Failed (300)";
 	case VRInitError_IPC_ConnectFailed:							return "Connect to VR Server Failed (301)";
@@ -206,6 +207,8 @@ const char *GetIDForVRInitError( vr::EVRInitError eError )
 		RETURN_ENUM_AS_STRING( VRInitError_Init_VRDashboardTokenFailure );
 		RETURN_ENUM_AS_STRING( VRInitError_Init_VRDashboardEnvironmentFailure );
 		RETURN_ENUM_AS_STRING( VRInitError_Init_VRDashboardPathFailure );
+		RETURN_ENUM_AS_STRING( VRInitError_Init_InstallationTooOld );
+		RETURN_ENUM_AS_STRING( VRInitError_Init_ClientVersionAlreadyProvided );
 
 		RETURN_ENUM_AS_STRING( VRInitError_Driver_Failed );
 		RETURN_ENUM_AS_STRING( VRInitError_Driver_Unknown );
@@ -223,6 +226,7 @@ const char *GetIDForVRInitError( vr::EVRInitError eError )
 		RETURN_ENUM_AS_STRING( VRInitError_Driver_HmdDisplayNotFoundLaptop );
 		RETURN_ENUM_AS_STRING( VRInitError_Driver_PeerDriverNotInstalled );
 		RETURN_ENUM_AS_STRING( VRInitError_Driver_WirelessHmdNotConnected );
+		RETURN_ENUM_AS_STRING( VRInitError_Driver_WirelessHmdNotConnectedAndNoSteam );
 
 		RETURN_ENUM_AS_STRING( VRInitError_IPC_ServerInitFailed);
 		RETURN_ENUM_AS_STRING( VRInitError_IPC_ConnectFailed);
@@ -359,6 +363,15 @@ const char *GetIDForVRInitError( vr::EVRInitError eError )
 		RETURN_ENUM_AS_STRING( VRInitError_VendorSpecific_HmdFound_UserDataAddressRange );
 		RETURN_ENUM_AS_STRING( VRInitError_VendorSpecific_HmdFound_UserDataError );
 		RETURN_ENUM_AS_STRING( VRInitError_VendorSpecific_HmdFound_UnexpectedConfiguration_1 );
+
+		// VRLink
+		RETURN_ENUM_AS_STRING( VRInitError_VendorSpecific_VRLink_OutdatedDriverMESA );
+		RETURN_ENUM_AS_STRING( VRInitError_VendorSpecific_VRLink_OutdatedDriverNVIDIA );
+		RETURN_ENUM_AS_STRING( VRInitError_VendorSpecific_VRLink_NoVideoSupport );
+		RETURN_ENUM_AS_STRING( VRInitError_VendorSpecific_VRLink_NoAdapterFound );
+		RETURN_ENUM_AS_STRING( VRInitError_VendorSpecific_VRLink_NoEncoderSupport );
+
+		RETURN_ENUM_AS_STRING( VRInitError_VendorSpecific_Oasis_UnlockRequired );
 
 		RETURN_ENUM_AS_STRING( VRInitError_Steam_SteamInstallationNotFound );
 

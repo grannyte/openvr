@@ -23,6 +23,10 @@
 #include <algorithm>
 #include <sstream>
 
+
+static const uint32_t k_unSteamVRAppId = 250820;
+static const uint32_t k_unSteamVRMainAppId = 330050;
+
 #ifndef VRLog
 	#if defined( __MINGW32__ )
 		#define VRLog(args...)		fprintf(stderr, args)
@@ -482,6 +486,7 @@ uint32_t CVRPathRegistry_Public::InitSteamAppId()
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: Used by things that guess appkey to special case children of SteamVR processes
 //-----------------------------------------------------------------------------
 bool CVRPathRegistry_Public::IsChildOfVRServer()
 {

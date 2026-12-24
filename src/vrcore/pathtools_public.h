@@ -8,6 +8,9 @@
 /** Returns the path (including filename) to the current executable */
 std::string Path_GetExecutablePath();
 
+/** Returns the filename (excluding directory and extension) of the current executable */
+std::string Path_GetExecutableName();
+
 /** Returns the path of the current working directory */
 std::string Path_GetWorkingDirectory();
 
@@ -111,6 +114,9 @@ std::string GetUserDocumentsPath();
 
 /** deletes / unlinks a single file */
 bool Path_UnlinkFile( const std::string &strFilename );
+
+/** atomically rename/mode a single file */
+bool Path_RenameFile( const std::string &strOriginalFilename, const std::string &strNewFilename );
 
 std::string Path_SanitizeFilename( const std::string& sFilename );
 
